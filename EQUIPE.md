@@ -7,7 +7,7 @@ Classe : AN-ING1
 - NTSAMA ABEGA THERESE DORIANE (< 26Q122 >)
 - YEMFO KENFACK CHRISTABELLE FORTUNE (< 26Q509 >)
 
-##Modules et responsables
+## Modules et responsables
 | Module | Contenu | Responsable |
 |---| ---| ---|
 | ' modèle/ ' | notes, élèves, matières, moyennes, rang, arrondis | < YEMFO KENFACK CHRISTABELLE >  |
@@ -15,7 +15,8 @@ Classe : AN-ING1
 | sauvegarde | fichier texte écrit et rélu au lancement | < YEMFO KENFACK CHRISTABELLE > |
 | ' écran/ ' | saisie, tableau, histogramme, vue conseil | < NTSAMA ABEGA THERESE > | 
 | Jenga  | construction du projet | < NTSAMA ABEGA THERESE > |
- 
+
+ ## Documents et responsables 
 | documents | fichiers | responsables |
 | --- | --- | --- |
 | Présentation | README.md , FICHE.md | < YEMFO KENFACK CHRISTABELLE > |
