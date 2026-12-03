@@ -1,4 +1,4 @@
-projet : APPLICATION DE CONSEIL DE CLASSE
+# PROJET : APPLICATION DE CONSEIL DE CLASSE
 ## la personne et son besoin
 Mr  FOKA STEVE professeur principal au lycee bilingue de gouache a OUEST CAMEROUN , en classe de TD
 besoin : calculer sans erreur les notes , la moyenne , enregistrer de manière automatique les élèves de sa classe , calculer les moyennes , les appréciations , le rang et réaliser le 
