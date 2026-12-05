@@ -6,7 +6,7 @@ Classe : AN-ING1
 ## Membres
 - NTSAMA ABEGA THERESE DORIANE ( 26Q122 )
 - YEMFO KENFACK CHRISTABELLE FORTUNE ( 26Q509 )
-https://github.com/fortunekenfack1-beep/Project-AN1/edit/main/EQUIPE.md
+
 ## Modules et responsables
 | Module | Contenu | Responsable |
 |---| ---| ---|
