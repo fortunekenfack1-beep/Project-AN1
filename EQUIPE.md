@@ -21,7 +21,7 @@ https://github.com/fortunekenfack1-beep/Project-AN1/edit/main/EQUIPE.md
 | --- | --- | --- |
 | Présentation | README.md , FICHE.md |  YEMFO KENFACK CHRISTABELLE |
 | suivi | DECISIONS.md , MESURES.md | YEMFO KENFACK CHRISTABELLE  |
-| déclarations | CREDITS.md |  NTSAMA ABEGA THERESE  |
+| déclarations | CREDITS.md , EQUIPE.md |  NTSAMA ABEGA THERESE  |
 | bilan | RAPPORT.md, TESTS.md |  NTSAMA ABEGA THERESE  | 
 
 
