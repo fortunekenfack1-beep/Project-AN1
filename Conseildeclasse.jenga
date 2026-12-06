@@ -1,0 +1,32 @@
+import os
+from Jenga import *
+from Jenga.GlobalToolchains import RegisterJengaGlobalToolchains
+
+with workspace("ConseilDeClasse"):
+    RegisterJengaGlobalToolchains()
+    configurations(["Debug", "Release"])
+    targetoses([TargetOS.WINDOWS])
+    targetarchs([TargetArch.X86_64])
+    startproject("Tests")
+
+    with project("Modele"):
+        staticlib()
+        language("C++")
+        cppdialect("C++17")
+        location("modele")
+        files(["src/**.cpp"])
+        includedirs(["include"])
+
+    with project("Tests"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location("tests")
+        files(["src/**.cpp"])
+        includedirs(["../modele/include"])
+        links(["Modele"])
+        dependson(["Modele"])
+
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
+            
