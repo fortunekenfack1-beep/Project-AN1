@@ -1,7 +1,0 @@
-
-
-# NTSAMA ABEGA THERESE DORIANE (26Q122)
-
-| Semaine | Ce que j'ai fait | Ce qui m'a résisté | Ce que j'ai mesuré | Ce que je fais ensuite |
-|---|---|---|---|---|
-| S1 | EQUIPE.md, journal/26Q122.md, Conseildeclasse.jenga | La création de Conseildeclasse.jenga | Rien cette semaine | terminer Conseildeclasse.jenga et faire compiler avec jenga build |
