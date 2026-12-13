@@ -1,0 +1,22 @@
+nksession/2
+active 18
+ui 0 1
+F 15 20 0 0 0 C:/Users/chris/projet-AN1/modele/Fraction.h
+F 47 14 0 0 0 C:/Users/chris/projet-AN1/modele/Fraction.cpp
+F 16 16 0 0 0 C:/Users/chris/projet-AN1/modele/Note.h
+F 6 4 0 0 0 C:/Users/chris/projet-AN1/modele/Note.cpp
+F 7 2 0 0 0 C:/Users/chris/projet-AN1/modele/Devoir.h
+F 4 27 0 0 0 C:/Users/chris/projet-AN1/modele/Matiere.h
+F 19 3 0 0 0 C:/Users/chris/projet-AN1/modele/Eleve.h
+F 0 19 0 0 0 C:/Users/chris/projet-AN1/modele/Eleve.cpp
+F 0 0 0 0 0 C:/Users/chris/projet-AN1/modele/Classe.h
+F 0 0 0 0 0 C:/Users/chris/projet-AN1/modele/Classe.cpp
+F 7 2 0 0 0 C:/Users/chris/projet-AN1/modele/Composition.h
+F 8 34 0 1 0 C:/Users/chris/projet-AN1/tests/test_conseil.cpp
+F 0 0 0 0 0 C:/Users/chris/projet-AN1/.nkcode/ai_chats_3.cfg
+F 28 0 0 0 0 C:/Users/chris/projet-AN1/conseildeclasse.jenga
+F 7 2 0 0 0 C:/Users/chris/projet-AN1/modele/Interrogation.h
+F 0 0 0 0 0 C:/Users/chris/projet-AN1/modele/Regles.h
+F 0 0 0 0 0 C:/Users/chris/projet-AN1/modele/Moyenne.h
+F 0 0 0 0 0 C:/Users/chris/projet-AN1/modele/rang.h
+F 25 53 0 0 0 C:/Users/chris/projet-AN1/modele/Saisie.h
