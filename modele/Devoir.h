@@ -1,8 +1,14 @@
 #pragma once 
 #include "Note.h"
+#include<string>
 class Devoir : public Note {
     public : 
-    using Note :: Note ;
-    int poids() const override { return 1 ;}
-    std::string typeNom() const override { return  "Devoir" ;}
+    Devoir(
+    int numEleve ,
+    std::string nomMatiere ,
+    int sequence,
+    std::optional<int> centiemes);
+   
+    int poids() const override ;
+    std::string typeNom() const override ;
 };
