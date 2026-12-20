@@ -5,6 +5,7 @@ from Jenga.GlobalToolchains import RegisterJengaGlobalToolchains
 with workspace("ConseilDeClasse"):
     RegisterJengaGlobalToolchains()
     configurations(["Debug", "Release"])
+    loadkit("NKCanvas")
     targetoses([TargetOS.WINDOWS])
     targetarchs([TargetArch.X86_64])
     startproject("Tests")
@@ -14,19 +15,65 @@ with workspace("ConseilDeClasse"):
         language("C++")
         cppdialect("C++17")
         location("modele")
-        files(["src/**.cpp"])
-        includedirs(["include"])
+        files(["*.cpp"])
+        includedirs(["."])
+
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
+
+        with filter("config:Debug"):
+            defines(["_DEBUG", "DEBUG"])
+            optimize("Off")
+            symbols(True)
+
+        with filter("config:Release"):
+            defines(["NDEBUG"])
+            optimize("Speed")
+            symbols(False)
 
     with project("Tests"):
         consoleapp()
         language("C++")
         cppdialect("C++17")
         location("tests")
-        files(["src/**.cpp"])
-        includedirs(["../modele/include"])
+        files(["*.cpp"])
+        includedirs(["../modele"])
         links(["Modele"])
         dependson(["Modele"])
 
         with filter("system:Windows"):
             usetoolchain("clang-mingw")
-            
+
+        with filter("config:Debug"):
+            defines(["_DEBUG", "DEBUG"])
+            optimize("Off")
+            symbols(True)
+
+        with filter("config:Release"):
+            defines(["NDEBUG"])
+            optimize("Speed")
+            symbols(False)
+
+    with project("ecran"):
+        windowedapp()
+        language("C++")
+        cppdialect("C++17")
+        location("ecran")
+        files(["*.cpp"])
+        includedirs(["../modele/"])
+        links(["Modele"])
+        dependson(["Modele"])
+        usenkcanvas()
+
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
+
+        with filter("config:Debug"):
+            defines(["_DEBUG", "DEBUG"])
+            optimize("Off")
+            symbols(True)
+
+        with filter("config:Release"):
+            defines(["NDEBUG"])
+            optimize("Speed")
+            symbols(False)
