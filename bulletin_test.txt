@@ -1,0 +1,57 @@
+========================================
+             BULLETIN SCOLAIRE
+========================================
+
+INFORMATIONS DE L'ELEVE
+----------------------------------------
+Numero : 101
+Nom : NGONO
+Prenom : Marie
+Date naissance : 15/06/2008
+Lieu de naissance : Yaounde
+Sexe : FEMININ
+Classe : Terminale C
+Professeur titulaire : Professeur titulaire
+
+RESULTATS PAR MATIERE
+----------------------------------------
+
+Matiere : Mathematiques
+Coefficient : 5
+Trimestre 1 : 14,00/20
+Trimestre 2 : 14,00/20
+Trimestre 3 : 14,00/20
+
+Matiere : Physique-Chimie
+Coefficient : 4
+Trimestre 1 : 12,00/20
+Trimestre 2 : 12,00/20
+Trimestre 3 : 12,00/20
+
+Matiere : Informatique
+Coefficient : 2
+Trimestre 1 : 16,00/20
+Trimestre 2 : 16,00/20
+Trimestre 3 : 16,00/20
+
+MOYENNES GENERALES
+----------------------------------------
+Trimestre 1 : 13,64/20
+Trimestre 2 : 13,64/20
+Trimestre 3 : 13,64/20
+
+MOYENNE GENERALE ANNUELLE
+----------------------------------------
+13,64/20
+
+APPRECIATION DU PROFESSEUR TITULAIRE
+----------------------------------------
+Excellent travail
+
+Professeur titulaire : Professeur titulaire
+
+Signature : __________________________
+
+========================================
+              FIN DU BULLETIN
+========================================

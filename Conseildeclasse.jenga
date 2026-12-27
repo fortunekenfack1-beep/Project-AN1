@@ -5,7 +5,6 @@ from Jenga.GlobalToolchains import RegisterJengaGlobalToolchains
 with workspace("ConseilDeClasse"):
     RegisterJengaGlobalToolchains()
     configurations(["Debug", "Release"])
-    loadkit("NKCanvas")
     targetoses([TargetOS.WINDOWS])
     targetarchs([TargetArch.X86_64])
     startproject("Tests")
@@ -17,63 +16,44 @@ with workspace("ConseilDeClasse"):
         location("modele")
         files(["*.cpp"])
         includedirs(["."])
+        
+    with project("Stockage"):
+           staticlib()
+           language("C++")
+           cppdialect("C++17")
+           location("stockage")
+           files(["*.cpp"])
+           includedirs(["." ,"../modele "])
+           links(["Modele"])
+           dependson(["Modele"])
 
-        with filter("system:Windows"):
-            usetoolchain("clang-mingw")
-
-        with filter("config:Debug"):
-            defines(["_DEBUG", "DEBUG"])
-            optimize("Off")
-            symbols(True)
-
-        with filter("config:Release"):
-            defines(["NDEBUG"])
-            optimize("Speed")
-            symbols(False)
-
-    with project("Tests"):
+    with project("TestConseil"):
         consoleapp()
         language("C++")
         cppdialect("C++17")
         location("tests")
-        files(["*.cpp"])
-        includedirs(["../modele"])
-        links(["Modele"])
-        dependson(["Modele"])
+        files(["test_conseil.cpp"])
+        links(["Modele" , "Stockage"])
+        dependson(["Modele" , "Stockage"])
+    
+    with project("TestPersistant"):
+            consoleapp()
+            language("C++")
+            cppdialect("C++17")
+            location("tests")
+            files(["test_persistant.cpp"])
+            links(["Modele" , "Stockage"])
+            dependson(["Modele" , "Stockage"])
+    
+    with project("TestLecturePersistante"):
+            consoleapp()
+            language("C++")
+            cppdialect("C++17")
+            location("tests")
+            files(["test_lecture_persistance.cpp"])
+            includedirs(["../modele" , "../stockage"])
+            links(["Modele" , "Stockage"])
+            dependson(["Modele" , "Stockage"])        
+            with filter("system:Windows"):
+                usetoolchain("clang-mingw")
 
-        with filter("system:Windows"):
-            usetoolchain("clang-mingw")
-
-        with filter("config:Debug"):
-            defines(["_DEBUG", "DEBUG"])
-            optimize("Off")
-            symbols(True)
-
-        with filter("config:Release"):
-            defines(["NDEBUG"])
-            optimize("Speed")
-            symbols(False)
-
-    with project("ecran"):
-        windowedapp()
-        language("C++")
-        cppdialect("C++17")
-        location("ecran")
-        files(["*.cpp"])
-        includedirs(["../modele/"])
-        links(["Modele"])
-        dependson(["Modele"])
-        usenkcanvas()
-
-        with filter("system:Windows"):
-            usetoolchain("clang-mingw")
-
-        with filter("config:Debug"):
-            defines(["_DEBUG", "DEBUG"])
-            optimize("Off")
-            symbols(True)
-
-        with filter("config:Release"):
-            defines(["NDEBUG"])
-            optimize("Speed")
-            symbols(False)

@@ -14,9 +14,11 @@ class Note {
     int trimestre() const { return (sequence_ + 1) / 2 ;}
   std::optional<int> centiemes() const { return centiemes_ ;}
   bool estAbsente() const { return !centiemes_.has_value() ;}
+  double getValeur() const ;
   private :
   int numEleve_ ;
   std::string nomMatiere_ ;
   int sequence_ ;
   std::optional<int> centiemes_ ;
+
 };

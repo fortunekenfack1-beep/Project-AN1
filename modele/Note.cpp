@@ -17,3 +17,9 @@ Note :: Note(int numEleve , std::string nomMatiere ,int sequence ,  std::optiona
         throw std:: invalid_argument("note hors de 0 a 20") ;
     }
 }
+double Note::getValeur() const {
+    if(!centiemes_.has_value()){
+        return 0.0 ;
+    }
+    return centiemes_.value() /100.0 ;
+}

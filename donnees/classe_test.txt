@@ -1,0 +1,29 @@
+CLASSE
+Terminale C
+MATIERES
+1
+Physique 4
+ELEVES
+2
+10
+KENFACK
+FORTUNE
+1
+05/06/2009
+Bafoussam
+Terminale C
+1
+Physique
+1
+1500
+11
+TSAMA
+DORIANE
+1
+09/01/2009
+Yaounde
+Terminale C
+1
+Physique
+1
+-1
