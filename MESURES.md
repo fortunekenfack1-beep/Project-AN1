@@ -1,5 +1,6 @@
 # Mesures
-#mesure S3
+# Mesure S3
+
 Chaque chiffre avec sa machine, sa méthode et sa date.
 
 ## Machine de Doriane
@@ -19,8 +20,8 @@ Ce que cette mesure couvre : la durée de OnDraw (préparation du dessin par le 
 Données : 3 élèves d'exemple, 2 matières.
 Non mesuré : le temps d'ouverture d'un fichier de 1000 enregistrements .
 
-mesures S4 
-MESURES — S4
+ 
+# MESURES — S4
 Projet : Application de gestion du conseil de classe
 Classe : AN1
 Période : S4
