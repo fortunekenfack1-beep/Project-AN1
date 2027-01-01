@@ -1,7 +1,6 @@
 #include "NKWindow/NKMain.h"
 #include "NKCanvas/App/NkCanvasGuiApp.h"
 #include <chrono>
-
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
