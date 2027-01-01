@@ -29,5 +29,16 @@ Permettre à un utilisateur de retrouver les informations de ses classes après 
 Conclusion
 Les décisions prises pendant la S4 visent à rendre la conservation des données fiable, vérifiable et indépendante de la durée d'exécution du programme.
 
+##Décisions prises le 1 janvier 2027
 
+Problème : l'application doit conserver la classe, les élèves et les notes entre deux lancements. Deux options se presentent alors 
+Option 1 : enregistrer une seule fois, à la fermeture de la fenêtre (OnCloseRequested).
+Option 2 : enregistrer après chaque modification.
+Le choix a été porté sur l'option 1 parce que  le code est plus simple, une seule écriture de fichier, et le programme n'a pas encore de saisie de notes. Risque connu : si l'ordinateur s'éteint brutalement, les changements de la session sont perdus. À revoir quand la saisie existera.
+
+## Semaine 5 : qui écrit les observations des essais ? (Doriane)
+Problème : trois personnes hors de la classe essaient l'application, et leurs retours doivent figurer dans docs/TESTS.md.
+Option 1 : chaque testeur écrit lui-même ses observations dans le dépôt, avec son propre compte Git. Il faut alors lui donner un accès, et déclarer ses apports dans CREDITS.md.
+Option 2 : l'équipe note les observations pendant l'essai et les écrit elle-même dans TESTS.md.
+Ce choix se fera en fonction des la reponse du professeur
 
