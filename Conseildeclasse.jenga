@@ -71,7 +71,7 @@ with workspace("ConseilDeClasse"):
         usenkcanvas()
 
         with filter("system:Windows"):
-            usetoolchainSs("clang-mingw")
+            usetoolchain("clang-mingw")
 
         with filter("config:Debug"):
             defines(["_DEBUG", "DEBUG"])
