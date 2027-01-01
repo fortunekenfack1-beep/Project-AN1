@@ -1,5 +1,6 @@
 #include "NKWindow/NKMain.h"
 #include "NKCanvas/App/NkCanvasGuiApp.h"
+#include <chrono>
 
 #include <algorithm>
 #include <cmath>
@@ -15,6 +16,11 @@
 #include "Devoir.h"
 #include "Interrogation.h"
 
+#include <fstream>
+#include "GestionFichier.h"
+
+#include "NKEvent/NkMouseEvent.h"
+#include "NKEvent/NkEventDispatcher.h"
 using namespace nkentseu;
 using namespace nkentseu::renderer;
 
@@ -47,14 +53,35 @@ public:
         Config().width      = 1100;
         Config().height     = 700;
         Config().clearColor = NkColor2D{20, 24, 31, 255};
-        ChargerDemo();
+        Config().imagesParSeconde = 0;
+        if (!ChargerFichier()) {
+            classe_ = Classe("Tle D");    // repartir d'une classe vide
+            ChargerDemo();
+        }
         CalculerClassement();
+       
     }
 
 protected:
-    bool OnGuiInit() override { return true; }
+    bool OnGuiInit() override {
+        NkEvents().AddEventCallback<NkMouseButtonPressEvent>(
+            [this](NkMouseButtonPressEvent *e) {
+                const int mx = e->GetX(), my = e->GetY();
+                if (my < 10 || my > 46) return;          // hors de la rangée d'onglets
+                for (int i = 0; i < 5; ++i) {
+                    const int x0 = 20 + i * 150;
+                    if (mx >= x0 && mx <= x0 + 140) onglet_ = i;
+                }
+            });
+        return true;
+    }
+    bool OnCloseRequested() override {
+        GestionFichiers::sauvegarderClasse(classe_, CHEMIN);
+        return true;                      // true = on ferme
+    }
 
     void OnDraw(nkgui::NkGuiDrawList &dl) override {
+        const auto debut = std::chrono::steady_clock::now();
         // Bande du haut + onglets
         dl.AddRectFilled(nkgui::NkRect{0.f, 0.f, 1100.f, 58.f}, Couleur(29, 35, 45), 0.f);
         static const char *noms[5] = {"Accueil", "Ma classe", "Saisie", "Conseil", "Statistique"};
@@ -72,10 +99,29 @@ protected:
             case 3: DessinerConseil(dl); break;
             default: DessinerStatistique(dl); break;
         }
+        const double ms = std::chrono::duration<double, std::milli>(
+                              std::chrono::steady_clock::now() - debut).count();
+        if (++nbImages_ > 60 && nbMesurees_ < 1000) {
+            somme_ms_ += ms;
+            if (ms > pire_ms_) pire_ms_ = ms;
+            ++nbMesurees_;
+        }
+        if (nbMesurees_ == 1000 && !mesureEcrite_) {
+            mesureEcrite_ = true;
+            if (FILE *f = std::fopen("mesure_temps_image.txt", "w")) {
+                std::fprintf(f, "images mesurees : %ld\nmoyenne : %.4f ms\npire cas : %.4f ms\n",
+                             nbMesurees_, somme_ms_ / nbMesurees_, pire_ms_);
+                std::fclose(f);
+            }
+        }
     }
 
 private:
-    // ---------- Écrans ----------
+   
+   double somme_ms_ = 0.0, pire_ms_ = 0.0;
+          long nbImages_ = 0, nbMesurees_ = 0;
+          bool mesureEcrite_ = false;
+          
     void DessinerAccueil(nkgui::NkGuiDrawList &dl) {
         const nkgui::NkColor blanc = Couleur(232, 236, 242);
         const nkgui::NkColor gris  = Couleur(154, 166, 184);
@@ -237,12 +283,22 @@ private:
         if (fr2 >= 0)    e->ajouterNote(std::make_unique<Interrogation>(num, "Francais", 2, fr2));
         classe_.ajoutereleve(std::move(e));
     }
+    
+    static constexpr const char *CHEMIN = "classe.txt";
+
+    // false au premier lancement (pas de fichier) ou si le fichier est illisible
+    bool ChargerFichier() {
+        std::ifstream f(CHEMIN);
+        if (!f.good()) return false;
+        f.close();
+        return GestionFichiers::chargerClasse(classe_, CHEMIN);
+    }
 
     Classe classe_;
     std::string professeur_ = "M. Foka Steve";
     std::vector<LigneAffichee> affichage_;
     int tranches_[7] = {0, 0, 0, 0, 0, 0, 0};
-    int onglet_ = 0;
+    int onglet_ = 3;
 };
 
 int nkmain(const NkEntryState &state) {
